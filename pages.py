@@ -121,7 +121,7 @@ def chrome(L, A, page, body):
     <div class="foot-brand">
       <a class="brand brand-foot" href="{L('')}"><img src="{A('logo-white.png')}" alt="{ORG}" width="520" height="356" loading="lazy"></a>
       <p>A nonprofit community health center caring for rural Yavapai County since 1999. Everyone is welcome, with or without insurance.</p>
-      <p class="emergency">In a medical emergency, call 911.</p>
+      <p class="emergency">In a medical emergency, call 911. For urgent concerns after hours that can't wait until we open, call <a href="tel:+16233740200">(623) 374-0200</a>.</p>
       <div class="member"><span>Proud member of</span><img src="{A('img/arizona-alliance.png')}" alt="Arizona Alliance for Community Health Centers" width="330" height="92"></div>
     </div>
     <div><h2>Clinics</h2><ul>
