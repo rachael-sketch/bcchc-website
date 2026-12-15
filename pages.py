@@ -543,6 +543,8 @@ PROVIDERS = [
      "Isabella is an Arizona native. She earned a bachelor's degree in biology from the Grand Canyon University Honors College and a Master of Science in Physician Assistant Studies from A.T. Still University. She provides whole-person care to Black Canyon City and nearby communities."),
     ("Alexa Scanlan, PA-C", "Physician Assistant · Family and emergency medicine",
      "Alexa is a board-certified physician assistant with experience in family and emergency medicine. She believes in relationship-centered primary care and in being a trusted advocate for her patients and their families. She lives in Dewey."),
+    ("Lois Ross, FNP", "Family Nurse Practitioner, starting January 2027 at Spring Valley",
+     "Lois has 15 years of experience in the medical field. She earned her nursing degree from Yavapai College and her bachelor's and master's degrees in nursing from Grand Canyon University. She believes in building meaningful relationships with her patients and making sure they feel heard, supported and able to make informed decisions about their health."),
 ]
 
 
