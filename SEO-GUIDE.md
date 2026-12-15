@@ -5,6 +5,7 @@ Static site for Black Canyon Community Health Center (BCCHC), hosted on GitHub P
 ## Editing
 - All page text, titles, meta descriptions and structured data live in `pages.py`. Styles: `src/site.css`. Scripts (open-now status, sliding fee estimator): `src/site.js`.
 - Clinic hours are in two places and must match: `CLINICS[...]["hours"]` in `pages.py` and `HOURS` in `src/site.js`.
+- Holiday closures: add the dates to `CLOSED` in `src/site.js` so the open-now label is right on those days.
 - Sliding fee scale: `FPG` table and the "What you pay" table in `pages.py`, plus the tiers in `src/site.js`. Update when the board approves a new scale (new Federal Poverty Guidelines each January).
 - Run `python3 build.py`. It writes `docs/` (the live site) and `preview/` (relative links, for claude.ai previews). Commit both `pages.py`/`src` changes and the rebuilt `docs/`.
 - Page URLs match the old Google Site (/services, /locations/black-canyon, …) so existing Google rankings carry over. Don't rename slugs. If a page must move, add the old path to `SITE["redirects"]`.

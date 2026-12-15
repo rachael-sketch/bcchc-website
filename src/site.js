@@ -5,6 +5,8 @@
     "black-canyon":  { 1: [8, 17], 2: [9, 19], 3: [8, 17], 4: [9, 19], 5: [8, 15] },
     "spring-valley": { 1: [8, 17], 2: [8, 17], 3: [8, 19], 4: [8, 17], 5: [8, 15] }
   };
+  // Days both clinics are closed (YYYY-MM-DD), so the open-now label doesn't say "Open" on a holiday.
+  var CLOSED = ["2026-12-24", "2026-12-25", "2027-01-01"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
   function azNow() {
@@ -16,19 +18,21 @@
       return { day: day, mins: h * 60 + m };
     } catch (e) { var d = new Date(); return { day: d.getDay(), mins: d.getHours() * 60 + d.getMinutes() }; }
   }
+  // True if the clinics are closed for a holiday i days from today (Arizona date, UTC-7 all year).
+  function holiday(i) { return CLOSED.indexOf(new Date(Date.now() + (i * 24 - 7) * 3600000).toISOString().slice(0, 10)) !== -1; }
   function fmt(h) { var s = h >= 12 ? " pm" : " am"; var x = h % 12 || 12; return x + s; }
 
   var now = azNow();
   document.querySelectorAll("[data-status]").forEach(function (el) {
     var site = HOURS[el.getAttribute("data-status")]; if (!site) return;
-    var today = site[now.day];
+    var off = holiday(0), today = off ? null : site[now.day];
     if (today && now.mins >= today[0] * 60 && now.mins < today[1] * 60) {
       el.className = "status open"; el.textContent = "Open today until " + fmt(today[1]);
     } else {
       var next = null;
       if (today && now.mins < today[0] * 60) next = "today at " + fmt(today[0]);
-      for (var i = 1; !next && i < 8; i++) { var d = (now.day + i) % 7; if (site[d]) next = (i === 1 ? "tomorrow" : DAYS[d]) + " at " + fmt(site[d][0]); }
-      el.className = "status later"; el.textContent = "Opens " + next;
+      for (var i = 1; !next && i < 8; i++) { var d = (now.day + i) % 7; if (site[d] && !holiday(i)) next = (i === 1 ? "tomorrow" : DAYS[d]) + " at " + fmt(site[d][0]); }
+      el.className = "status later"; el.textContent = (off ? "Closed today. Opens " : "Opens ") + next;
     }
   });
   document.querySelectorAll(".hours tr[data-day]").forEach(function (tr) {

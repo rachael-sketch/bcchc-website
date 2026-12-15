@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /employees
 
 Sitemap: https://www.blackcanyonhealth.com/sitemap.xml
