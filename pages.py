@@ -244,6 +244,8 @@ HOME_FAQ = [
     ("Are you accepting new patients?", "<p>Yes. Our clinics welcome new patients of all ages. <a href=\"{schedule-appointment}\">Book online</a> or call the clinic closest to you.</p>"),
     ("What insurance do you take?", "<p>We bill Medicare, AHCCCS (Arizona Medicaid) and private insurance. Plans change often, so call your clinic to confirm we're in network with yours.</p>"),
     ("Can I be seen if I don't have insurance?", "<p>Yes. Everyone is welcome, with or without insurance. Our front desk can help you look into AHCCCS and other coverage, and <a href=\"{sliding-fee-discount-program}\">financial assistance</a> is available for patients who qualify.</p>"),
+    ("Do you have evening appointments?", "<p>Yes. Our Black Canyon City clinic is open until 7 pm on Tuesdays and Thursdays, and our Spring Valley clinic is open until 7 pm on Wednesdays.</p>"),
+    ("Which towns do you serve?", "<p>Our Black Canyon City clinic is close to Rock Springs, Bumble Bee, Cordes Lakes, New River and Anthem. Our Spring Valley clinic is close to Mayer, Cordes Lakes, Dewey-Humboldt and Prescott Valley. Our Camp Verde clinic, opening soon, will serve the Verde Valley.</p>"),
     ("Do you see children?", "<p>Yes. We provide well-child checkups, vaccines and sick visits for kids, so the whole family can see the same clinic.</p>"),
     ("What is a Medicare Annual Wellness Visit?", "<p>It's a yearly visit for people with Medicare to review your health, update your screenings and make a personalized prevention plan. It's different from a sick visit. Ask for one when you book.</p>"),
     ("What should I bring to my first visit?", "<p>A photo ID, your insurance card if you have one, and a list of your medications or the bottles themselves. Please arrive 15 minutes early.</p>"),
@@ -261,12 +263,7 @@ def faq_html(items, L):
 
 # Homepage announcement. The banner shows only until "until" (YYYY-MM-DD); the monthly
 # agent rebuilds the site, so it drops off on its own. Set to None for no banner.
-ANNOUNCEMENT = {
-    "until": "2027-01-22",
-    "label": "New provider",
-    "text": "Please join us in welcoming <strong>Shea Green, PA-C</strong>. Shea brings more than six years of experience in pediatric primary care, pediatric emergency medicine and ENT.",
-    "link": ("providers#shea-green", "Meet Shea"),
-}
+ANNOUNCEMENT = None
 
 
 def announcement(L):
@@ -546,8 +543,6 @@ PROVIDERS = [
      "Isabella is an Arizona native. She earned a bachelor's degree in biology from the Grand Canyon University Honors College and a Master of Science in Physician Assistant Studies from A.T. Still University. She provides whole-person care to Black Canyon City and nearby communities."),
     ("Alexa Scanlan, PA-C", "Physician Assistant · Family and emergency medicine",
      "Alexa is a board-certified physician assistant with experience in family and emergency medicine. She believes in relationship-centered primary care and in being a trusted advocate for her patients and their families. She lives in Dewey."),
-    ("Shea Green, PA-C", "Physician Assistant · Primary care",
-     "Shea is an Arizona native and board-certified physician assistant with more than six years of experience in ENT, pediatric primary care and pediatric emergency medicine. She earned her Master of Physician Assistant Studies from Northern Arizona University and values lasting relationships with patients and families."),
 ]
 
 
@@ -606,12 +601,12 @@ def sliding(L, A):
   <div class="table-scroll"><table class="fee-table"><caption class="sr-only">Nominal fees by discount level</caption>
     <thead><tr><th scope="col">Service</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Primary care and mental health</th><td>$20</td><td>$25</td><td>$30</td><td>$35</td><td>$40</td></tr>
+      <tr><th scope="row">Primary care</th><td>$20</td><td>$25</td><td>$30</td><td>$35</td><td>$40</td></tr>
       <tr><th scope="row">Lab and radiology</th><td>$10</td><td>$10 + 20%</td><td>$10 + 40%</td><td>$10 + 60%</td><td>$10 + 80%</td></tr>
       <tr><th scope="row">Dental (by referral)</th><td>$30</td><td>$45</td><td>$60</td><td>$75</td><td>$90</td></tr>
       <tr><th scope="row">OB/GYN (by referral)</th><td>$20</td><td>$20 + 20%</td><td>$20 + 40%</td><td>$20 + 60%</td><td>$20 + 80%</td></tr>
     </tbody></table></div>
-  <p style="margin-top:1rem;color:var(--muted);max-width:75ch">You pay the nominal fee or the full charge, whichever is less. Fees are due at the time of your visit. For dental, OB/GYN and radiology referrals, you pay your discounted amount at our front desk and we pay the outside provider for you. Lab discounts are applied directly by the lab.</p>
+  <p style="margin-top:1rem;color:var(--muted);max-width:75ch">You pay the nominal fee or the full charge, whichever is less. Fees are due at the time of your visit. For dental, OB/GYN and radiology referrals, you pay your discounted amount at our front desk and we pay the outside provider for you. For lab work, LabCorp bills us and we charge you your sliding fee amount.</p>
 </div></section>"""
 
 
@@ -768,8 +763,8 @@ def not_found(L, A):
 # ----------------------------------------------------------------- registry
 PAGES = [
     {"slug": "", "body": home,
-     "title": "Black Canyon Community Health Center | Primary Care in Yavapai County, AZ",
-     "description": "Nonprofit family medicine for rural central Arizona, with clinics in Black Canyon City and Mayer, and Camp Verde opening soon. Medicare, AHCCCS, private insurance and uninsured patients welcome.",
+     "title": "Black Canyon Community Health Center | Primary Care in Central AZ",
+     "description": "Family medicine in Yavapai County: Black Canyon City, Mayer and soon Camp Verde. Medicare, AHCCCS, private insurance and uninsured patients welcome.",
      "jsonld": graph(ORG_LD, clinic_ld("black-canyon"), clinic_ld("spring-valley"), clinic_ld("camp-verde"))},
     {"slug": "schedule-appointment", "body": schedule,
      "title": "Book an Appointment | Black Canyon Community Health Center",
@@ -789,7 +784,7 @@ PAGES = [
      "jsonld": graph(crumbs_ld(("Home", ""), ("Services", "services")))},
     {"slug": "locations", "body": locations,
      "title": "Clinic Locations & Hours | Black Canyon Community Health Center",
-     "description": "Hours, phone numbers and directions for our clinics in Black Canyon City (19251 E. Oasis Dr.) and Mayer (17301 E. Spring Valley Rd.), plus Camp Verde, opening soon.",
+     "description": "Hours, phone numbers and directions for our primary care clinics in Black Canyon City and Spring Valley (Mayer), AZ, plus Camp Verde, opening soon.",
      "jsonld": graph(crumbs_ld(("Home", ""), ("Locations", "locations")))},
     {"slug": "locations/black-canyon", "body": location_page("black-canyon"),
      "title": "Black Canyon City Clinic | Family Doctor in Black Canyon City, AZ",
@@ -800,12 +795,12 @@ PAGES = [
      "description": "Primary care and DOT/CDL physicals at 17301 E. Spring Valley Rd., Suite G, Mayer, AZ 86333. Open Mon–Fri, until 7 pm Wednesdays. Call (928) 404-8004.",
      "jsonld": graph(clinic_ld("spring-valley"), crumbs_ld(("Home", ""), ("Locations", "locations"), ("Spring Valley", "locations/spring-valley")))},
     {"slug": "locations/camp-verde", "body": location_page("camp-verde"),
-     "title": "Camp Verde Clinic (Opening Soon) | Black Canyon Community Health Center",
-     "description": "Black Canyon Community Health Center is opening a primary care clinic at 385 S. Main Street, Camp Verde, AZ 86322. Family medicine for every age, for patients with or without insurance.",
+     "title": "Primary Care Clinic in Camp Verde, AZ (Opening Soon) | BCCHC",
+     "description": "A new primary care clinic is opening soon at 385 S. Main Street, Camp Verde, AZ 86322. Family medicine for every age, with or without insurance.",
      "jsonld": graph(clinic_ld("camp-verde"), crumbs_ld(("Home", ""), ("Locations", "locations"), ("Camp Verde", "locations/camp-verde")))},
     {"slug": "providers", "body": providers,
      "title": "Our Providers | Black Canyon Community Health Center",
-     "description": "Meet the physician, physician assistants and nurse practitioners providing primary care at Black Canyon Community Health Center in Black Canyon City and Mayer, AZ.",
+     "description": "Meet the physician, physician assistants and nurse practitioners who provide primary care at our clinics in Black Canyon City and Mayer, AZ.",
      "jsonld": graph(crumbs_ld(("Home", ""), ("Providers", "providers")))},
     {"slug": "sliding-fee-discount-program", "body": sliding,
      "title": "Sliding Fee Discount Program | Affordable Care in Yavapai County",
@@ -837,7 +832,7 @@ PAGES = [
 SITE = {
     "chrome": chrome,
     "year": 2026,
-    "updated": "2026-10-24",
+    "updated": "2026-12-15",
     # old Google Site paths that no longer have their own page -> new page
     "redirects": {"home": "", "blog": ""},
 }

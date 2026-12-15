@@ -128,7 +128,7 @@ def main():
             with open(os.path.join(out, "CNAME"), "w") as fh:
                 fh.write("www.blackcanyonhealth.com\n")
             with open(os.path.join(out, "robots.txt"), "w") as fh:
-                fh.write(f"User-agent: *\nAllow: /\nDisallow: /employees\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+                fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
             urls = "".join(
                 f"  <url><loc>{DOMAIN}{path_for(p['slug'])}</loc><lastmod>{SITE['updated']}</lastmod></url>\n"
                 for p in PAGES if not p.get("noindex") and p["slug"] != "404")
